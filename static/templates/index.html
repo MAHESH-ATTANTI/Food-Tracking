@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodTrack - Delivery & Waste Reduction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.1/socket.io.js"></script>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo animate-logo">Food<span>Track</span></div>
+            <nav class="menu">
+                <a href="#home">Home</a>
+                <a href="#tracking">Track Order</a>
+                <a href="#waste">Waste Reduction</a>
+                <a href="#offers">Offers</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="user-controls">
+                <button id="notifications" title="Notifications">🔔</button>
+                <button id="profile" title="Profile">👤</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero" id="home">
+            <h1 class="animate-text">Track Your Food, Save the Planet</h1>
+            <p>Real-time delivery tracking meets eco-friendly choices.</p>
+            <a href="#tracking" class="btn">Track Now</a>
+            <a href="#waste" class="btn btn-secondary">Go Green</a>
+        </section>
+
+        <section class="features">
+            <div class="feature-card animate-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Live Tracking</h3>
+                <p>Watch your delivery move in real-time!</p>
+            </div>
+            <div class="feature-card animate-card">
+                <div class="feature-icon">♻️</div>
+                <h3>Eco Points</h3>
+                <p>Earn rewards for reducing waste.</p>
+            </div>
+            <div class="feature-card animate-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Smart Chatbot</h3>
+                <p>Get updates and offers instantly.</p>
+            </div>
+        </section>
+
+        <section class="tracking-section" id="tracking">
+            <h2 class="section-title">Journey <span>Live</span></h2>
+            <div class="tracking-info">
+                <div class="delivery-status" id="status-FT-8527"></div>
+                <div class="delivery-details">
+                    <div id="map-FT-8527"></div>
+                    <div class="detail-card" id="details-FT-8527">
+                        <div class="driver-info" id="driver-info-FT-8527"></div>
+                    </div>
+                    <div class="food-saved-chart">
+                        <h4 class="chart-title">Food Saved Breakdown</h4>
+                        <canvas id="foodSavedChart"></canvas> <!-- Removed width and height -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="waste-reduction" id="waste">
+            <h2 class="section-title">Eco <span>Impact</span></h2>
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <h3 class="chart-title">Your Green Score</h3>
+                    <canvas id="wasteChart"></canvas>
+                    <div class="chart-meta">🌍 Food Saved: <span id="food-saved-you">0 kg</span></div>
+                </div>
+                <div class="chart-wrapper">
+                    <h3 class="chart-title">Community Power</h3>
+                    <canvas id="communityChart"></canvas>
+                    <div class="chart-meta">🌿 Food Saved: <span id="food-saved-community">0 kg</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="offers-section" id="offers">
+            <h2 class="section-title">Hot <span>Deals</span></h2>
+            <div class="offers-container" id="offers-container"></div>
+        </section>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="chatbot-icon" id="chatbotToggle">💬</div>
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chatbot-header">
+                <div class="chatbot-title">FoodTrack Buddy</div>
+                <button class="close-chat" id="closeChat">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ask me anything...">
+                <button id="sendMessage">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>FoodTrack</h3>
+                <p>Delivering sustainability, one meal at a time.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 FoodTrack. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>
